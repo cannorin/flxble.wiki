@@ -1,6 +1,13 @@
-Flxble.Templating is considered to be the fastest .NET templating engine.
+Flxble.Templating is considered to be one of the fastest end-user (sandboxed) .NET templating engines.
 
 See [benchmarks/Program.fs](https://github.com/cannorin/flxble/blob/master/benchmarks/Program.fs) for the actual source code.
+
+The other libraries used in this benchmark:
+
+* [Cottle](https://github.com/r3c/cottle), Version="1.4.1"
+* [DotLiquid](https://github.com/dotliquid/dotliquid), Version="2.0.298"
+* [Scriban](https://github.com/lunet-io/scriban), Version="1.2.9"
+* [Stubble.Core](https://github.com/StubbleOrg/Stubble), Version="1.2.7"
 
 ``` ini
 BenchmarkDotNet=v0.11.3, OS=debian 
