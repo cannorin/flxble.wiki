@@ -1,4 +1,6 @@
-Flxble.Templating is considered to be the fastest .NET templagine engine.
+Flxble.Templating is considered to be the fastest .NET templating engine.
+
+See [benchmarks/Program.fs](https://github.com/cannorin/flxble/blob/master/benchmarks/Program.fs) for the actual source code.
 
 ``` ini
 BenchmarkDotNet=v0.11.3, OS=debian 
