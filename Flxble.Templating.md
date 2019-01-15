@@ -40,7 +40,7 @@ So, you can safely run arbitrary many numbers of render processes at the same ti
 
 ### Very fast!
 
-Flxble.Templating is **1.2x to 7.3x times faster** compared to the famous .NET end-user templating engines. Since it is completely thread-safe (unlike most of the other ones), it can be even faster!
+Flxble.Templating is **1.2x to 7.3x times faster** compared to the famous .NET end-user templating engines. Since it is completely thread-safe (unlike most of the other ones), it can be even faster with parallelism!
 
 See [Flxble.Templating: Benchmarks](https://github.com/cannorin/flxble/wiki/Flxble.Templating:-Benchmarks) for details.
 
