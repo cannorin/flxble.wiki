@@ -6,6 +6,8 @@ However, you can use it as a separate templating library, and it is the best tem
 
 **- Optimized for F#**
 
+**- Completely thread-safe, good for parallelism**
+
 **- Very fast!**
 
 ## Getting Started
