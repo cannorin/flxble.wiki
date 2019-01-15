@@ -1,3 +1,7 @@
+## Sidebar:
+
+- [Home](https://github.com/cannorin/flxble/wiki)
+
 ## Flxble.Templating:
 
 - [Overview](https://github.com/cannorin/flxble/wiki/Flxble.Templating)
