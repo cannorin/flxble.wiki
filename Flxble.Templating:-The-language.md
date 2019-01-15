@@ -1,22 +1,26 @@
 The flxble's templating language is a dynamically-typed ML-like (F#-ish) language and consists of:
 
 * **Values**      .. Just the values. The normal forms.
-* **Expressions** .. Things which are not values themselves but evaluate to values.
+* **Expressions** .. Things which are not values but evaluate to values.
 * **Statements**  .. Instructions which the engine executes. Statements are not expressions nor values.
 
 ## Values
 
+There are 9 kinds of values.
+
 * Boolean values
 * Integer values
 * String  values
-* Null values     .. Indicates an error. Can contain a error message.
+* Null    values  .. Indicates an error. Can contain an error message.
 * Date    values  .. Represents a date time.
 * TimeSpan values .. The difference between two date values.
 * Array values
-* Record values .. A hashtable.
+* Record  values  .. A hashtable.
 * Function values
 
 ## Expressions
+
+An expression evaluates to a value. If there is an error, it will evaluate to a Null value containing the error message. If there is an error before evaluating the expression (e.g. when the argument of a function call raises an error), it will be passed to outer expressions so you can always see the error message explaining the root cause.
 
 ### Literal Expressions
 
@@ -27,7 +31,7 @@ A literal expression creates a value.
 * String  literals ... `"Lorem ipsum"`, etc.
 * Null    literals ... `null`, `()`
 
-Arrays, Records, and Functions have their own expressions to create their values, and will be introduced later.
+Arrays, Records, and Functions have their own expressions to create their values and will be introduced later.
 
 Dates and TimeSpans do not have literal expressions nor their own expressions. Instead, you can use the following functions:
 
@@ -67,11 +71,11 @@ A valid variable has a form of `[a-zA-z_]+[a-zA-z0-9_]*`. e.g. `foo1, _foo_bar`.
 
 Variables can be defined by [Let-expressions](#let-expression) and [Define-statements](#define-statement).
 
-A variable evaluates to the corresponding value. If not defined, it evaluates to Null value with error message (`the variable '<name>' does not exist`).
+A variable evaluates to the corresponding value. If not defined, it evaluates to Null value with an error message (`the variable '<name>' does not exist`).
 
-### Let-expression
+### Let expression
 
-A let-expression creates a local variables to be used inside a scope.
+A let expression creates a local variable to be used inside a scope.
 
 ```fsharp
 let <variable_name> = <expression> in <expression>
@@ -79,7 +83,7 @@ let <variable_name> = <expression> in <expression>
 
 e.g. `let x = 41 in let y = 1 in x + y` evaluates to `42`.
 
-### Lambda-abstraction expression
+### Lambda abstraction expression
 
 A lambda abstraction creates a function value.
 
@@ -102,7 +106,7 @@ let <variable_name> = fun <arg_name>+ -> expression
 ```
 ### Application expression
 
-An application expression applies the arguments to the function.
+An application expression applies arguments to a function.
 
 ```fsharp
 <expression> <expression>+
@@ -120,7 +124,7 @@ g 21
 
 ### Binary operator expression
 
-An binary operator expression is just like the application expression but in an infix form.
+A binary operator expression is just like the application expression but in an infix form.
 
 e.g. `1 + 2` evaluates to `3` by the definition of `+`.
 
@@ -132,9 +136,35 @@ e.g. ``` `+` 1 2 ``` evaluates to `3`.
 
 ### Array expression
 
+An array expression creates an array value.
+
+```fsharp
+[ <expression>, <expression>, ... , <expression> ]
+```
+
+e.g. `[1+2, 3+4, 5+6]` evaluates to `[3,7,11]`.
+
 ### Record expression
 
+A record expression creates a record value.
+
+```fsharp
+{ <field_name> = <expression>, ..., <field_name> = <expression> }
+```
+
+e.g. ` { a = 1 + 2, b = true && false }` evaluates to `{ a = 3, b = false }`.
+
 ### Record extension expressions
+
+A record expression creates a new record value from an existing record value.
+
+The original record value will not be changed.
+
+```fsharp
+{ <expression> with <field_name> = <expression>, ..., <field_name> = <expression> }
+```
+
+e.g. if we have `def x = { a = 3, b = false }`, then `{ x with c = 42.0 }` evaluates to `{ a = 3, b = false, c = 42.0 }`.
 
 ### Indexer access expression
 
