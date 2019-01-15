@@ -6,7 +6,7 @@ However, you can use it as a separate templating library, and it is the best tem
 
 ### Optimized for F#
 
-Flxble.Templating is written entirely in F#, and can be easily used from F# too.
+Flxble.Templating is written entirely in F# and can be easily used from F# too.
 
 The common workflow is:
 
@@ -34,7 +34,7 @@ See [Flxble.Templating: The language](https://github.com/cannorin/flxble/wiki/Fl
 
 ### Completely thread-safe, good for parallelism
 
-Unlike any other .NET templating engines, Flxble.Templating does not use any kind of mutable states. Instead, it uses persistent data structures and they are completely thread-safe.
+Unlike any other .NET templating engines, Flxble.Templating does not use mutable states for evaluation context. Instead, it uses persistent data structures which are completely thread-safe.
 
 So, you can safely run arbitrary many numbers of render processes at the same time, which can drastically reduce the execution time!
 
