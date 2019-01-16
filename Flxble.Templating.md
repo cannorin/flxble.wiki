@@ -26,7 +26,7 @@ let result = template |> Template.renderToString context
 
 ### F#-ish scripting language
 
-Have you tired of those "fake" "functional" scripting languages?
+Have you tired of those fake "functional" scripting languages?
 
 Flxble.Templating has *real pipe operators* `|>`, *real function compositions* `>>`, *real lambda abstractions* `fun x -> ..`, and *real map/filter/fold functions* which utilize them.
 
