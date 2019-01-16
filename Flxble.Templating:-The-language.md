@@ -1,6 +1,6 @@
 The flxble's templating language is a dynamically-typed ML-like (F#-ish) language and consists of:
 
-* **Values**      .. Just the values. The normal forms.
+* **Values**      .. The normal forms.
 * **Expressions** .. Things which are not values but evaluate to values.
 * **Statements**  .. Instructions which the engine executes. Statements are not expressions nor values.
 
