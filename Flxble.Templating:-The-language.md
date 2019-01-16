@@ -170,9 +170,43 @@ e.g. if we have `def x = { a = 3, b = false }`, then `{ x with c = 42.0 }` evalu
 
 ### Indexer access expression
 
+An indexer access expression returns the value associated with the specified key.
+
+```fsharp
+<expression>.[<expression>]
+```
+
+e.g. `[1,2,3].[0]` evaluates to `1`, and `{ a = 1, b = "foo" }.["b"]` evaluates to `"foo"`.
+
+#### Indexer access to Dates and TimeSpans
+
+A Date value accepts the following keys: `year`, `month`, `day`, `hour`, `minute`, `second`, `millisecond`.
+
+Similarly, a TimeSpan value accepts the following keys: `day`, `hour`, `minute`, `second`, `millisecond`.
+
+They all return an integer value.
+
+e.g. You can get the current year in an integer value with `date.now.year`.
+
 ### Member access expressions
 
+A member access expression is just a syntax sugar of an indexer access expression with a string key.
+
+```fsharp
+<expression>.<field_name>
+```
+
+e.g. `{ a = 1, b = "foo" }.b` evaluates to `"foo"`.
+
 ### If expression
+
+An if expression first evaluates the condition, then returns one of the two expressions.
+
+```fsharp
+if <expression> then <expression> else <expression>
+```
+
+e.g. `if the_ultimate_anwser = 42 then "foo" else "bar"` evaluates to `"foo"`.
 
 ## Statements
 
