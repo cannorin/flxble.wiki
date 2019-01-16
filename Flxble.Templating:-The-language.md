@@ -6,10 +6,11 @@ The flxble's templating language is a dynamically-typed ML-like (F#-ish) languag
 
 ## Values
 
-There are 9 kinds of values.
+There are 10 kinds of values.
 
 * Boolean values
 * Integer values
+* Float   values
 * String  values
 * Null    values  .. Indicates an error. Can contain an error message.
 * Date    values  .. Represents a date time.
