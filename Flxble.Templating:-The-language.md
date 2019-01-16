@@ -28,6 +28,7 @@ A literal expression creates a value.
 
 * Boolean literals ... `true`, `false`.
 * Integer literals ... `0`, `-1`, `42`, etc.
+* Float   literals ... `4.2`, `1.2e+3`, `inf`, `nan`, etc.
 * String  literals ... `"Lorem ipsum"`, etc.
 * Null    literals ... `null`, `()`
 
